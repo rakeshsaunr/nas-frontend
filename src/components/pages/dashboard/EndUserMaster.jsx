@@ -34,30 +34,14 @@ const INITIAL_FORM = {
 
 export default function EndUserMaster() {
   const [data, setData] = useState([]);
-
-  const [customers, setCustomers] =
-    useState([]);
-
-  const [departments, setDepartments] =
-    useState([]);
-
-  const [designations, setDesignations] =
-    useState([]);
-
-  const [form, setForm] =
-    useState(INITIAL_FORM);
-
-  const [showModal, setShowModal] =
-    useState(false);
-
-  const [editingId, setEditingId] =
-    useState(null);
-
-  const [search, setSearch] =
-    useState("");
-
-  const [loading, setLoading] =
-    useState(false);
+  const [customers, setCustomers] = useState([]);
+  const [departments, setDepartments] = useState([]);
+  const [designations, setDesignations] = useState([]);
+  const [form, setForm] = useState(INITIAL_FORM);
+  const [showModal, setShowModal] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(false);
 
   // =====================================
   // FETCH END USER DATA
@@ -66,7 +50,6 @@ export default function EndUserMaster() {
   const fetchData = async () => {
     try {
       const res = await axios.get(API);
-
       setData(res.data.data || []);
     } catch (error) {
       console.log(error);
@@ -79,18 +62,9 @@ export default function EndUserMaster() {
 
   const fetchCustomers = async () => {
     try {
-      const res =
-        await axios.get(CUSTOMER_API);
-
-      console.log(
-        "CUSTOMERS =>",
-        res.data
-      );
-
-      setCustomers(
-        res.data.data || []
-      );
-    } catch (error) {
+      const res = await axios.get(CUSTOMER_API);
+      setCustomers(res.data.data || []);
+    } catch (error) {      
       console.log(error);
     }
   };
@@ -101,17 +75,8 @@ export default function EndUserMaster() {
 
   const fetchDepartments = async () => {
     try {
-      const res =
-        await axios.get(DEPARTMENT_API);
-
-      console.log(
-        "DEPARTMENTS =>",
-        res.data
-      );
-
-      setDepartments(
-        res.data.data || []
-      );
+      const res = await axios.get(DEPARTMENT_API);
+      setDepartments(res.data.data || []);
     } catch (error) {
       console.log(error);
     }
@@ -121,26 +86,14 @@ export default function EndUserMaster() {
   // FETCH DESIGNATIONS
   // =====================================
 
-  const fetchDesignations =
-    async () => {
-      try {
-        const res =
-          await axios.get(
-            DESIGNATION_API
-          );
-
-        console.log(
-          "DESIGNATIONS =>",
-          res.data
-        );
-
-        setDesignations(
-          res.data.data || []
-        );
-      } catch (error) {
-        console.log(error);
-      }
-    };
+  const fetchDesignations = async () => {
+    try {
+      const res = await axios.get(DESIGNATION_API);
+      setDesignations(res.data.data || []);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   // =====================================
   // USE EFFECT
@@ -160,13 +113,12 @@ export default function EndUserMaster() {
   const handleChange = (e) => {
     setForm({
       ...form,
-      [e.target.name]:
-        e.target.value,
+      [e.target.name]: e.target.value,
     });
   };
 
   // =====================================
-  // HANDLE SUBMIT
+  // HANDLE SUBMIT (Optimistic UI Update)
   // =====================================
 
   const handleSubmit = async (e) => {
@@ -175,40 +127,54 @@ export default function EndUserMaster() {
     try {
       setLoading(true);
 
+      let res;
       if (editingId) {
-        await axios.put(
+        res = await axios.put(
           `${API}/${editingId}`,
           form
         );
-
-        alert(
-          "End User Updated Successfully"
-        );
+        alert("End User Updated Successfully");
       } else {
-        await axios.post(
-          API,
-          form
-        );
-
-        alert(
-          "End User Created Successfully"
-        );
+        res = await axios.post(API, form);
+        alert("End User Created Successfully");
       }
 
-      fetchData();
+      // Optimistic UI update (update local state instead of fetchData)
+      const savedData = res.data.data || res.data;
+
+      // Ensure references for populated display (customer, department, designation)
+      const populatedData = {
+        ...savedData,
+
+        customer:
+          customers.find((c) => c._id === savedData.customer) || savedData.customer,
+
+        department:
+          departments.find((d) => d._id === savedData.department) || savedData.department,
+
+        designation:
+          designations.find((d) => d._id === savedData.designation) || savedData.designation,
+      };
+
+      if (editingId) {
+        setData((prev) =>
+          prev.map((item) =>
+            item._id === editingId
+              ? populatedData
+              : item
+          )
+        );
+      } else {
+        setData((prev) => [populatedData, ...prev]);
+      }
 
       setForm(INITIAL_FORM);
-
       setEditingId(null);
-
       setShowModal(false);
     } catch (error) {
       console.log(error);
-
       alert(
-        error?.response?.data
-          ?.message ||
-          "Something went wrong"
+        error?.response?.data?.message || "Something went wrong"
       );
     } finally {
       setLoading(false);
@@ -223,60 +189,32 @@ export default function EndUserMaster() {
     setEditingId(item._id);
 
     setForm({
-      endUserName:
-        item.endUserName || "",
-
-      customer:
-        item.customer?._id || "",
-
-      department:
-        item.department?._id || "",
-
-      designation:
-        item.designation?._id || "",
-
-      mobileNumber:
-        item.mobileNumber || "",
-
-      emailAddress:
-        item.emailAddress || "",
-
-      phone:
-        item.phone || "",
-
-      dob: item.dob
-        ? item.dob.split("T")[0]
-        : "",
-
-      remark:
-        item.remark || "",
+      endUserName: item.endUserName || "",
+      customer: item.customer?._id || "",
+      department: item.department?._id || "",
+      designation: item.designation?._id || "",
+      mobileNumber: item.mobileNumber || "",
+      emailAddress: item.emailAddress || "",
+      phone: item.phone || "",
+      dob: item.dob ? item.dob.split("T")[0] : "",
+      remark: item.remark || "",
     });
 
     setShowModal(true);
   };
 
   // =====================================
-  // HANDLE DELETE
+  // HANDLE DELETE (You may also wish to do optimistic delete as improvement)
   // =====================================
 
   const handleDelete = async (id) => {
-    if (
-      !window.confirm(
-        "Are you sure to delete?"
-      )
-    )
-      return;
+    if (!window.confirm("Are you sure to delete?")) return;
 
     try {
-      await axios.delete(
-        `${API}/${id}`
-      );
-
-      fetchData();
-
-      alert(
-        "Deleted Successfully"
-      );
+      await axios.delete(`${API}/${id}`);
+      // Optimistic delete
+      setData((prev) => prev.filter((item) => item._id !== id));
+      alert("Deleted Successfully");
     } catch (error) {
       console.log(error);
     }
@@ -288,21 +226,9 @@ export default function EndUserMaster() {
 
   const filteredData = data.filter(
     (item) =>
-      item.endUserName
-        ?.toLowerCase()
-        .includes(
-          search.toLowerCase()
-        ) ||
-      item.endUserCode
-        ?.toLowerCase()
-        .includes(
-          search.toLowerCase()
-        ) ||
-      item.mobileNumber
-        ?.toLowerCase()
-        .includes(
-          search.toLowerCase()
-        )
+      item.endUserName?.toLowerCase().includes(search.toLowerCase()) ||
+      item.endUserCode?.toLowerCase().includes(search.toLowerCase()) ||
+      item.mobileNumber?.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -351,7 +277,7 @@ export default function EndUserMaster() {
       {/* TABLE */}
 
       <div className="overflow-auto rounded-xl border">
-        <table className="w-full">
+        <table className="w-full min-w-max">
           <thead className="bg-gray-100">
             <tr>
               <th className="border p-3">
@@ -382,6 +308,16 @@ export default function EndUserMaster() {
                 Email
               </th>
 
+              {/* New: Date Of Birth */}
+              <th className="border p-3">
+                Date Of Birth
+              </th>
+
+              {/* New: Remark */}
+              <th className="border p-3">
+                Remark
+              </th>
+
               <th className="border p-3">
                 Actions
               </th>
@@ -389,85 +325,73 @@ export default function EndUserMaster() {
           </thead>
 
           <tbody>
-            {filteredData.length >
-            0 ? (
+            {filteredData.length > 0 ? (
               filteredData.map(
                 (item) => (
-                  <tr
-                    key={item._id}
-                  >
+                  <tr key={item._id}>
                     <td className="border p-3">
-                      {
-                        item.endUserCode
-                      }
+                      {item.endUserCode}
                     </td>
 
                     <td className="border p-3">
-                      {
-                        item.endUserName
-                      }
+                      {item.endUserName}
                     </td>
 
                     <td className="border p-3">
-                      {item.customer
-                        ?.customerName ||
-                        item.customer
-                          ?.name ||
+                      {item.customer?.customerName ||
+                        item.customer?.name ||
                         "-"}
                     </td>
 
                     <td className="border p-3">
-                      {item.department
-                        ?.departmentName ||
-                        item.department
-                          ?.name ||
+                      {item.department?.departmentName ||
+                        item.department?.name ||
                         "-"}
                     </td>
 
                     <td className="border p-3">
-                      {item.designation
-                        ?.designationName ||
+                      {item.designation?.designationName ||
                         "-"}
                     </td>
 
                     <td className="border p-3">
-                      {
-                        item.mobileNumber
-                      }
+                      {item.mobileNumber}
                     </td>
 
                     <td className="border p-3">
-                      {
-                        item.emailAddress
-                      }
+                      {item.emailAddress}
+                    </td>
+
+                    {/* New: Date Of Birth */}
+                    <td className="border p-3">
+                      {item.dob
+                        ? new Date(item.dob).toLocaleDateString("en-GB")
+                        : "-"}
+                    </td>
+
+                    {/* New: Remark */}
+                    <td className="border p-3 max-w-xs break-words">
+                      {item.remark || "-"}
                     </td>
 
                     <td className="border p-3">
                       <div className="flex gap-2 justify-center">
                         <button
                           onClick={() =>
-                            handleEdit(
-                              item
-                            )
+                            handleEdit(item)
                           }
                           className="bg-yellow-500 text-white p-2 rounded"
                         >
-                          <Pencil
-                            size={16}
-                          />
+                          <Pencil size={16} />
                         </button>
 
                         <button
                           onClick={() =>
-                            handleDelete(
-                              item._id
-                            )
+                            handleDelete(item._id)
                           }
                           className="bg-red-600 text-white p-2 rounded"
                         >
-                          <Trash2
-                            size={16}
-                          />
+                          <Trash2 size={16} />
                         </button>
                       </div>
                     </td>
@@ -477,7 +401,7 @@ export default function EndUserMaster() {
             ) : (
               <tr>
                 <td
-                  colSpan="8"
+                  colSpan="10"
                   className="text-center p-5"
                 >
                   No Data Found
@@ -493,9 +417,7 @@ export default function EndUserMaster() {
       {showModal && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
           <div className="bg-white w-full max-w-4xl rounded-2xl p-6 relative">
-
             {/* CLOSE */}
-
             <button
               onClick={() =>
                 setShowModal(false)
@@ -514,13 +436,10 @@ export default function EndUserMaster() {
             {/* FORM */}
 
             <form
-              onSubmit={
-                handleSubmit
-              }
+              onSubmit={handleSubmit}
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
               {/* END USER NAME */}
-
               <div>
                 <label className="block mb-1 font-medium">
                   End User Name
@@ -529,19 +448,14 @@ export default function EndUserMaster() {
                 <input
                   type="text"
                   name="endUserName"
-                  value={
-                    form.endUserName
-                  }
-                  onChange={
-                    handleChange
-                  }
+                  value={form.endUserName}
+                  onChange={handleChange}
                   className="border w-full p-3 rounded-lg"
                   required
                 />
               </div>
 
               {/* CUSTOMER */}
-
               <div>
                 <label className="block mb-1 font-medium">
                   Customer
@@ -549,12 +463,8 @@ export default function EndUserMaster() {
 
                 <select
                   name="customer"
-                  value={
-                    form.customer
-                  }
-                  onChange={
-                    handleChange
-                  }
+                  value={form.customer}
+                  onChange={handleChange}
                   className="border w-full p-3 rounded-lg"
                   required
                 >
@@ -562,26 +472,15 @@ export default function EndUserMaster() {
                     Select Customer
                   </option>
 
-                  {customers.map(
-                    (item) => (
-                      <option
-                        key={
-                          item._id
-                        }
-                        value={
-                          item._id
-                        }
-                      >
-                        {item.customerName ||
-                          item.name}
-                      </option>
-                    )
-                  )}
+                  {customers.map((item) => (
+                    <option key={item._id} value={item._id}>
+                      {item.customerName || item.name}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               {/* DEPARTMENT */}
-
               <div>
                 <label className="block mb-1 font-medium">
                   Department
@@ -589,12 +488,8 @@ export default function EndUserMaster() {
 
                 <select
                   name="department"
-                  value={
-                    form.department
-                  }
-                  onChange={
-                    handleChange
-                  }
+                  value={form.department}
+                  onChange={handleChange}
                   className="border w-full p-3 rounded-lg"
                   required
                 >
@@ -602,26 +497,15 @@ export default function EndUserMaster() {
                     Select Department
                   </option>
 
-                  {departments.map(
-                    (item) => (
-                      <option
-                        key={
-                          item._id
-                        }
-                        value={
-                          item._id
-                        }
-                      >
-                        {item.departmentName ||
-                          item.name}
-                      </option>
-                    )
-                  )}
+                  {departments.map((item) => (
+                    <option key={item._id} value={item._id}>
+                      {item.departmentName || item.name}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               {/* DESIGNATION */}
-
               <div>
                 <label className="block mb-1 font-medium">
                   Designation
@@ -629,12 +513,8 @@ export default function EndUserMaster() {
 
                 <select
                   name="designation"
-                  value={
-                    form.designation
-                  }
-                  onChange={
-                    handleChange
-                  }
+                  value={form.designation}
+                  onChange={handleChange}
                   className="border w-full p-3 rounded-lg"
                   required
                 >
@@ -642,27 +522,15 @@ export default function EndUserMaster() {
                     Select Designation
                   </option>
 
-                  {designations.map(
-                    (item) => (
-                      <option
-                        key={
-                          item._id
-                        }
-                        value={
-                          item._id
-                        }
-                      >
-                        {
-                          item.designationName
-                        }
-                      </option>
-                    )
-                  )}
+                  {designations.map((item) => (
+                    <option key={item._id} value={item._id}>
+                      {item.designationName}
+                    </option>
+                  ))}
                 </select>
               </div>
 
               {/* MOBILE */}
-
               <div>
                 <label className="block mb-1 font-medium">
                   Mobile Number
@@ -671,18 +539,13 @@ export default function EndUserMaster() {
                 <input
                   type="text"
                   name="mobileNumber"
-                  value={
-                    form.mobileNumber
-                  }
-                  onChange={
-                    handleChange
-                  }
+                  value={form.mobileNumber}
+                  onChange={handleChange}
                   className="border w-full p-3 rounded-lg"
                 />
               </div>
 
               {/* EMAIL */}
-
               <div>
                 <label className="block mb-1 font-medium">
                   Email Address
@@ -691,18 +554,13 @@ export default function EndUserMaster() {
                 <input
                   type="email"
                   name="emailAddress"
-                  value={
-                    form.emailAddress
-                  }
-                  onChange={
-                    handleChange
-                  }
+                  value={form.emailAddress}
+                  onChange={handleChange}
                   className="border w-full p-3 rounded-lg"
                 />
               </div>
 
               {/* PHONE */}
-
               <div>
                 <label className="block mb-1 font-medium">
                   Phone
@@ -712,15 +570,12 @@ export default function EndUserMaster() {
                   type="text"
                   name="phone"
                   value={form.phone}
-                  onChange={
-                    handleChange
-                  }
+                  onChange={handleChange}
                   className="border w-full p-3 rounded-lg"
                 />
               </div>
 
               {/* DOB */}
-
               <div>
                 <label className="block mb-1 font-medium">
                   Date Of Birth
@@ -730,15 +585,12 @@ export default function EndUserMaster() {
                   type="date"
                   name="dob"
                   value={form.dob}
-                  onChange={
-                    handleChange
-                  }
+                  onChange={handleChange}
                   className="border w-full p-3 rounded-lg"
                 />
               </div>
 
               {/* REMARK */}
-
               <div className="md:col-span-2">
                 <label className="block mb-1 font-medium">
                   Remark
@@ -747,16 +599,13 @@ export default function EndUserMaster() {
                 <textarea
                   name="remark"
                   value={form.remark}
-                  onChange={
-                    handleChange
-                  }
+                  onChange={handleChange}
                   className="border w-full p-3 rounded-lg"
                   rows="3"
                 />
               </div>
 
               {/* BUTTON */}
-
               <div className="md:col-span-2 flex justify-end">
                 <button
                   type="submit"
