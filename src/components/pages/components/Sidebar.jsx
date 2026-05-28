@@ -16,6 +16,7 @@ import {
   FaUsers, // Employee Master
   FaUserFriends, // Add Customer Master icon
   FaLayerGroup, // Use for Master Management (or use another suitable icon)
+  FaServicestack, // Service icon (added for All Service)
 } from "react-icons/fa";
 import { HiOutlineMenuAlt1 } from "react-icons/hi";
 import { RiStickyNote2Line } from "react-icons/ri";
@@ -35,32 +36,21 @@ import {
 import { TbFileInvoice } from "react-icons/tb";
 import { GiReceiveMoney, GiPayMoney } from "react-icons/gi";
 
-// --- Add Master Management entry ---
-// Fixed master management path here:
+// --- Add Master Management entry, All Mkt Work, Daily Calls Sheet, and All Service ---
 const menuItems = [
   { to: "/dashboard", label: "Dashboard", icon: <RxDashboard className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/project", label: "Products", icon: <FaFolderOpen className="inline-block text-lg text-red-600" /> },
 
-  // Master Management added here
-  { to: "/dashboard/master-management", label: "Master Management", icon: <FaLayerGroup className="inline-block text-lg text-red-600" /> },
+  // Master Management
+  { to: "/dashboard/master-management", label: "All Master", icon: <FaLayerGroup className="inline-block text-lg text-red-600" /> },
 
-  // Category → Client → Order
-  { to: "/dashboard/client", label: "Client", icon: <MdOutlinePersonSearch className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/order", label: "Order", icon: <FaFileSignature className="inline-block text-lg text-red-600" /> },
+  // All Service
+  { to: "/dashboard/all-service", label: "All Service", icon: <FaServicestack className="inline-block text-lg text-red-600" /> },
 
-  { to: "/dashboard/expense-category", label: "Expense Tracking Category", icon: <MdOutlineCategory className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/expense", label: "Expense Tracking", icon: <GiReceiveMoney className="inline-block text-lg text-red-600" /> },
+  // All Market Work
+  { to: "/dashboard/all-mkt-work", label: "All Market Work", icon: <MdOutlineWorkspaces className="inline-block text-lg text-red-600" /> },
 
-  { to: "/dashboard/enquiry", label: "Enquiry", icon: <MdOutlineMarkEmailUnread className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/call-entry", label: "Call Entry", icon: <FaTools className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/call-entry-form", label: "Call Entry Form", icon: <FaTools className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/invoice", label: "Invoice", icon: <TbFileInvoice className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/payment", label: "Payment", icon: <GiPayMoney className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/income-sheet", label: "Income Sheet", icon: <FaFileInvoiceDollar className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/service-call", label: "Service Call", icon: <FaBriefcase className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/users", label: "Add User", icon: <FaUserPlus className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/callslip", label: "Call Generation Slip", icon: <RiStickyNote2Line className="inline-block text-lg text-red-600" /> },
-  { to: "/dashboard/blogs", label: "Blog", icon: <FaRegNewspaper className="inline-block text-lg text-red-600" /> },
+  // Miscellaneous (using RiStickyNote2Line for a different icon for Misc)
+  { to: "/dashboard/misc", label: "Misc", icon: <RiStickyNote2Line className="inline-block text-lg text-red-600" /> },
 ];
 
 function AnimatedHamburgerSidebar({ onClick, show }) {

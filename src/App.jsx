@@ -62,11 +62,10 @@ import ExpenseCategory from "./components/pages/dashboard/ExpenseCategory";
 // The following imports are for component usage only, not for direct routing
 // Removed generateInvoicePdf from routing and only keep for usage in code if needed
 import InvoiceModal from "./components/pages/dashboard/InvoiceModal";
-
-// CallEntry import (frontend usage; e.g., for API integration helpers or context if exists)
-import CallEntry from "./components/pages/dashboard/CallEntry";
 // StatusMaster import (frontend usage; e.g., for API integration helpers or context if exists)
 import StatusMaster from "./components/pages/dashboard/StatusMaster";
+// CallMaster import (frontend usage; e.g., for API integration helpers or context if exists)
+import TechnicianMaster from "./components/pages/dashboard/TechnicianMaster";
 // CallMaster import (frontend usage; e.g., for API integration helpers or context if exists)
 import CallMaster from "./components/pages/dashboard/CallMaster";
 // VenderMaster import (frontend usage; e.g., for API integration helpers or context if exists)
@@ -99,8 +98,18 @@ import CustomerMaster from "./components/pages/dashboard/CustomerMaster";
 import CustomerTypeMaster from "./components/pages/dashboard/CustomerTypeMaster";
 // MasterManagement import (frontend usage; e.g., for API integration helpers or context if exists)
 import MasterManagement from "./components/pages/dashboard/MasterManagement";
+// AllMktWork import (frontend usage; e.g., for API integration helpers or context if exists)
+import AllMktWork from "./components/pages/dashboard/AllMktWork";
+// Misc import (frontend usage; e.g., for API integration helpers or context if exists)
+import Misc from "./components/pages/dashboard/Misc";
+// All Service import (frontend usage; e.g., for API integration helpers or context if exists)
+import AllService from "./components/pages/dashboard/AllService";
 // CallEntryForm import (frontend usage; e.g., for API integration helpers or context if exists)
 import CallEntryForm from "./components/pages/dashboard/CallEntryForm";
+// CallEntryForm import (frontend usage; e.g., for API integration helpers or context if exists)
+import CallsAssigningForm from "./components/pages/dashboard/CallsAssigningForm";
+// CallEntryForm import (frontend usage; e.g., for API integration helpers or context if exists)
+// import DailyCallsSheet from "./components/pages/dashboard/DailyCallsSheet";
 function AppContent() {
   const location = useLocation();
   const hideNavbar = location.pathname.startsWith("/dashboard");
@@ -382,21 +391,21 @@ function AppContent() {
           }
         />
         <Route
-          path="/dashboard/call-entry"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <CallEntry />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
           path="/dashboard/status-master"
           element={
             <ProtectedRoute>
               <DashboardLayout>
                 <StatusMaster />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/technician-master"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <TechnicianMaster/>
               </DashboardLayout>
             </ProtectedRoute>
           }
@@ -561,6 +570,36 @@ function AppContent() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/dashboard/all-mkt-work"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <AllMktWork/>
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/misc"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Misc/>
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/all-service"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <AllService/>
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
          <Route
           path="/dashboard/call-entry-form"
           element={
@@ -571,6 +610,26 @@ function AppContent() {
             </ProtectedRoute>
           }
         />
+         <Route
+          path="/dashboard/calls-assigning-form"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <CallsAssigningForm/>
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+        {/* <Route
+          path="/dashboard/daily-calls-sheet"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <DailyCallsSheet/>
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        /> */}
         {/* 
           Note: Removed the route for generateInvoicePdf as it is not a React component.
           If you need to use generateInvoicePdf, call it from a component instead.

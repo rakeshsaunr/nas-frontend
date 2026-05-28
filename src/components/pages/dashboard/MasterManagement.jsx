@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import {
   MdCategory,
@@ -21,7 +20,7 @@ import {
 import { HiOutlineUserGroup } from "react-icons/hi";
 import { TbListDetails } from "react-icons/tb";
 
-// Added Department Master entry
+// Added Department Master and Technician Master entries
 const masterEntities = [
   { title: "Category Master", to: "/dashboard/category", icon: <MdCategory className="text-red-500 text-[1.7rem]" /> },
   { title: "Status Master", to: "/dashboard/status-master", icon: <MdAssignmentTurnedIn className="text-red-500 text-[1.7rem]" /> },
@@ -41,6 +40,8 @@ const masterEntities = [
   { title: "Customer Master", to: "/dashboard/customer-master", icon: <FaUserFriends className="text-red-500 text-[1.7rem]" /> },
   { title: "Customer Type Master", to: "/dashboard/customer-type-master", icon: <FaLayerGroup className="text-red-500 text-[1.7rem]" /> },
   { title: "End User Master", to: "/dashboard/end-user-master", icon: <HiOutlineUserGroup className="text-red-500 text-[1.7rem]" /> },
+  // Technician Master entry added below
+  { title: "Technician Master", to: "/dashboard/technician-master", icon: <MdOutlineEngineering className="text-red-500 text-[1.7rem]" /> },
 ];
 
 function MasterManagement() {
