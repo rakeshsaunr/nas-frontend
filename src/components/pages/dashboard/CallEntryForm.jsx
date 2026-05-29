@@ -1044,7 +1044,7 @@ const CallEntryForm = () => {
             <span className="text-gray-500 font-semibold"> {callNo}</span>
           </h2>
           <p className="text-sm text-gray-500 mt-1">
-            Assign engineer and set status for this call.
+            Assign Technician and set status for this call.
           </p>
         </div>
         <form onSubmit={handleSaveAssign} className="space-y-4">
@@ -1095,7 +1095,7 @@ const CallEntryForm = () => {
           {/* Engineer Dropdown */}
           <div>
             <label className="block text-sm mb-1 font-medium text-gray-700">
-              Engineer <span className="text-red-600">*</span>
+              Technician <span className="text-red-600">*</span>
             </label>
             <select
               name="engineerAssigned"
@@ -1104,7 +1104,7 @@ const CallEntryForm = () => {
               className="w-full border p-2 rounded-lg"
               required
             >
-              <option value="">Select Engineer</option>
+              <option value="">Select Technician</option>
               {engineers.map((eng) => (
                 <option key={eng._id} value={eng._id}>
                   {eng.employeeName || eng.name || eng.username}
@@ -1262,7 +1262,7 @@ const CallEntryForm = () => {
           </div>
           {/* Engineer Filter */}
           <div className="flex flex-col min-w-[130px]">
-            <label className="text-xs text-gray-600 font-medium mb-1">Engineer</label>
+            <label className="text-xs text-gray-600 font-medium mb-1">Technician</label>
             <select
               className="rounded-md border-gray-300 px-2 py-1 text-sm"
               value={reportEngineer}
@@ -1283,7 +1283,7 @@ const CallEntryForm = () => {
               <input
                 type="text"
                 className="rounded-md border-gray-300 pl-8 pr-2 py-1 text-sm w-full"
-                placeholder="Search Call No, Customer, Engineer, Problem..."
+                placeholder="Search Call No, Customer, Technician, Problem..."
                 value={searchText}
                 onChange={e => setSearchText(e.target.value)}
               />
@@ -1380,8 +1380,8 @@ const CallEntryForm = () => {
                   handleSort={handleSort}
                 />
                 <ReportTh
-                  label="Engineer Assigned"
-                  sortKey="engineerAssigned"
+                  label="Technician Assigned"
+                  sortKey="technicianAssigned"
                   sortConfig={sortConfig}
                   handleSort={handleSort}
                 />
@@ -1957,7 +1957,7 @@ const CallEntryForm = () => {
             <th className="p-3 text-left">Warranty Information</th>
             <th className="p-3 text-left">Attachment</th>
             {/* New Assignment Columns */}
-            <th className="p-3 text-left">Engineer Assigned</th>
+            <th className="p-3 text-left">Technician Assigned</th>
             <th className="p-3 text-left">Assigned Date</th>
             <th className="p-3 text-left">Status</th>
             <th className="p-3 text-left">Assign Remark</th>
