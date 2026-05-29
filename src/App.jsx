@@ -33,7 +33,6 @@ import CustomerSupport from "./components/support/CustomerSupport";
 import TermsCondition from "./components/support/TermsCondition";
 
 import Profile from "./components/pages/dashboard/settings/Profile";
-import Support from "./components/pages/dashboard/Support";
 import Security from "./components/pages/dashboard/settings/Security";
 import Login from "./components/auth/Login";
 import Signup from "./components/auth/Signup";
@@ -42,27 +41,14 @@ import DashboardLayout from "./components/pages/components/DashboardLayout";
 import Dashboard from "./components/pages/Dashboard";
 import Settings from "./components/pages/dashboard/Settings";
 import Users from "./components/pages/dashboard/Users";
-import Blogs from "./components/pages/dashboard/Blogs";
 import Project from "./components/pages/dashboard/Project";
-import Category from "./components/pages/dashboard/Category";
 import Department from "./components/pages/dashboard/Department";
-import Customer from "./components/pages/dashboard/Customer";
-import Client from "./components/pages/dashboard/Client";
-import ClientHistory from "./components/pages/dashboard/ClientHistory";
-import ServiceCall from "./components/pages/dashboard/ServiceCall";
-import CallSlip from "./components/pages/dashboard/CallSlip";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
-import IncomeSheet from "./components/pages/dashboard/IncomeSheet";
-import Invoice from "./components/pages/dashboard/Invoice";
 import Order from "./components/pages/dashboard/Order";
 import Payment from "./components/pages/dashboard/Payment";
 import Expense from "./components/pages/dashboard/Expense";
 import ExpenseCategory from "./components/pages/dashboard/ExpenseCategory";
 
-// The following imports are for component usage only, not for direct routing
-// Removed generateInvoicePdf from routing and only keep for usage in code if needed
-import InvoiceModal from "./components/pages/dashboard/InvoiceModal";
-// StatusMaster import (frontend usage; e.g., for API integration helpers or context if exists)
 import StatusMaster from "./components/pages/dashboard/StatusMaster";
 // CallMaster import (frontend usage; e.g., for API integration helpers or context if exists)
 import TechnicianMaster from "./components/pages/dashboard/TechnicianMaster";
@@ -106,9 +92,6 @@ import Misc from "./components/pages/dashboard/Misc";
 import AllService from "./components/pages/dashboard/AllService";
 // CallEntryForm import (frontend usage; e.g., for API integration helpers or context if exists)
 import CallEntryForm from "./components/pages/dashboard/CallEntryForm";
-// CallEntryForm import (frontend usage; e.g., for API integration helpers or context if exists)
-import CallsAssigningForm from "./components/pages/dashboard/CallsAssigningForm";
-// CallEntryForm import (frontend usage; e.g., for API integration helpers or context if exists)
 // import DailyCallsSheet from "./components/pages/dashboard/DailyCallsSheet";
 function AppContent() {
   const location = useLocation();
@@ -201,61 +184,11 @@ function AppContent() {
           }
         />
         <Route
-          path="/dashboard/support"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <Support />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
           path="/dashboard/users"
           element={
             <ProtectedRoute>
               <DashboardLayout>
                 <Users />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/dashboard/customer"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <Customer />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/dashboard/client"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <Client />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/dashboard/client-history"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <ClientHistory />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/dashboard/blogs"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <Blogs />
               </DashboardLayout>
             </ProtectedRoute>
           }
@@ -271,61 +204,11 @@ function AppContent() {
           }
         />
         <Route
-          path="/dashboard/category"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <Category />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
           path="/dashboard/department"
           element={
             <ProtectedRoute>
               <DashboardLayout>
                 <Department />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/dashboard/service-call"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <ServiceCall />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/dashboard/callslip"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <CallSlip />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/dashboard/income-sheet"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <IncomeSheet />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/dashboard/invoice"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <Invoice />
               </DashboardLayout>
             </ProtectedRoute>
           }
@@ -376,16 +259,6 @@ function AppContent() {
             <ProtectedRoute>
               <DashboardLayout>
                 <Enquiry />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/dashboard/invoice-modal"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <InvoiceModal />
               </DashboardLayout>
             </ProtectedRoute>
           }
@@ -610,26 +483,6 @@ function AppContent() {
             </ProtectedRoute>
           }
         />
-         <Route
-          path="/dashboard/calls-assigning-form"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <CallsAssigningForm/>
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        {/* <Route
-          path="/dashboard/daily-calls-sheet"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <DailyCallsSheet/>
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        /> */}
         {/* 
           Note: Removed the route for generateInvoicePdf as it is not a React component.
           If you need to use generateInvoicePdf, call it from a component instead.
