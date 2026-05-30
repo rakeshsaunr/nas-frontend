@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 import { FiLock } from "react-icons/fi"; // Import FiLock
 
-const API_BASE = "http://localhost:5000/api/v1/auth";
+const API_BASE = "https://nas-backend.onrender.com/api/v1/auth";
 
 // Linear gradient style for text
 const auroraGradient = {
