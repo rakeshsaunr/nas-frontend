@@ -2,46 +2,27 @@ import { Link, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { RxDashboard } from "react-icons/rx";
 import {
-  FaFolderOpen,
-  FaRegNewspaper,
-  FaBriefcase,
-  FaUserAlt,
-  FaFileInvoiceDollar,
-  FaFileSignature,
-  FaMoneyCheckAlt,
-  FaUserPlus,
-  FaTools,
-  FaBalanceScale,
-  FaRegCheckCircle,
-  FaUsers, // Employee Master
-  FaUserFriends, // Add Customer Master icon
-  FaLayerGroup, // Use for Master Management (or use another suitable icon)
-  FaServicestack, // Service icon (added for All Service)
+  FaLayerGroup,     // Master Management icon
+  FaServicestack,   // Service icon (added for All Service)
+  FaRegImages,      // Use for Gallery (added for Gallery in sidebar)
+  FaBoxOpen,        // Product icon (added for Product)
 } from "react-icons/fa";
 import { HiOutlineMenuAlt1 } from "react-icons/hi";
 import { RiStickyNote2Line } from "react-icons/ri";
-import {
-  MdCategory,
-  MdApartment,
-  MdOutlineCategory,
-  MdOutlineMarkEmailUnread,
-  MdOutlinePersonSearch,
-  MdOutlineEngineering,
-  MdAssignmentTurnedIn,
-  MdDeviceHub,
-  MdTimelapse,
-  MdOutlineWorkspaces,
-  MdOutlineContactSupport,
-} from "react-icons/md";
-import { TbFileInvoice } from "react-icons/tb";
-import { GiReceiveMoney, GiPayMoney } from "react-icons/gi";
+import { MdOutlineWorkspaces } from "react-icons/md";
 
-// --- Add Master Management entry, All Mkt Work, Daily Calls Sheet, and All Service ---
+// --- Add Master Management, Product, All Mkt Work, Daily Calls Sheet, All Service, and Gallery ---
 const menuItems = [
   { to: "/dashboard", label: "Dashboard", icon: <RxDashboard className="inline-block text-lg text-red-600" /> },
 
   // Master Management
   { to: "/dashboard/master-management", label: "All Master", icon: <FaLayerGroup className="inline-block text-lg text-red-600" /> },
+
+  // Product
+  { to: "/dashboard/product", label: "Product", icon: <FaBoxOpen className="inline-block text-lg text-red-600" /> },
+
+  // Gallery
+  { to: "/dashboard/gallery", label: "Gallery", icon: <FaRegImages className="inline-block text-lg text-red-600" /> },
 
   // All Service
   { to: "/dashboard/all-service", label: "All Service", icon: <FaServicestack className="inline-block text-lg text-red-600" /> },

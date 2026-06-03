@@ -114,16 +114,16 @@ const Hero = () => {
             {slideDescriptions[current]}
           </p>
 
-          <div className="flex gap-4">
+          <div className="flex gap-3">
             <a
-              href="/quote"
-              className="bg-black text-white font-semibold px-6 py-3 rounded-lg shadow hover:bg-gray-900 transition"
+              href="/pages/enquiry-form"
+              className="bg-black text-white font-semibold px-4 py-2 rounded-md shadow hover:bg-gray-900 transition text-sm"
             >
-              Get Quote
+              Enquiry
             </a>
             <a
               href="/pages/contact"
-              className="border border-black px-6 py-3 rounded-lg hover:bg-black hover:text-white transition"
+              className="border border-black px-4 py-2 rounded-md hover:bg-black hover:text-white transition text-sm"
             >
               Contact Us
             </a>
@@ -152,10 +152,10 @@ const Hero = () => {
               <button
                 key={idx}
                 onClick={() => handleDot(idx)}
-                className={`h-3 w-3 rounded-full outline-none border-none 
+                className={`h-2.5 w-2.5 rounded-full outline-none border-none 
                   ${
                     current === idx
-                      ? "bg-yellow-300 scale-125 ring-2 ring-yellow-200"
+                      ? "bg-yellow-300 scale-110 ring-2 ring-yellow-200"
                       : "bg-black bg-opacity-20"
                   }
                   transition-all duration-300`}

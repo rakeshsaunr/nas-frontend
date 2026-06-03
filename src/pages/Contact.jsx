@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaInstagramSquare } from "react-icons/fa";
+import { FaInstagramSquare, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 
 const socialLinks = [
   {
@@ -102,7 +102,7 @@ const Contact = () => {
               {/* EMAIL */}
               <div className="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 hover:bg-red-50 transition">
                 <div className="w-14 h-14 rounded-2xl bg-red-100 flex items-center justify-center text-red-600">
-                  ✉️
+                  <FaEnvelope size={28} />
                 </div>
 
                 <div>
@@ -116,7 +116,7 @@ const Contact = () => {
               {/* PHONE */}
               <div className="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 hover:bg-green-50 transition">
                 <div className="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center text-green-600">
-                  📞
+                  <FaPhoneAlt size={28} />
                 </div>
 
                 <div>
@@ -130,7 +130,7 @@ const Contact = () => {
               {/* LOCATION */}
               <div className="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 hover:bg-blue-50 transition">
                 <div className="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600">
-                  📍
+                  <FaMapMarkerAlt size={28} />
                 </div>
 
                 <div>

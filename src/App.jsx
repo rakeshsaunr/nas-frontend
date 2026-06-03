@@ -4,10 +4,16 @@ import Home from "./components/Home";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import About from "./pages/About";
-// import Work from "./pages/Work"; // Removed as per instruction
+import PhotoGallery from "./pages/PhotoGallery";
 import Contact from "./pages/Contact";
 import Services from "./pages/Services";
 import EnquiryForm from "./pages/EnquiryForm";
+import Career from "./pages/Career";
+import Internship from "./pages/Internship";
+import PartnerWithUs from "./pages/PartnerWithUs";
+import FranchiseOpportunity from "./pages/FranchiseOpportunity";
+import DealerRegistration from "./pages/DealerRegistration";
+import VendorRegistration from "./pages/VendorRegistration";
 import Enquiry from "./components/pages/dashboard/Enquiry";
 import CCTVSurveillance from "./components/product/CCTVSurveillance";
 import BiometricSystems from "./components/product/BiometricSystems";
@@ -41,7 +47,6 @@ import DashboardLayout from "./components/pages/components/DashboardLayout";
 import Dashboard from "./components/pages/Dashboard";
 import Settings from "./components/pages/dashboard/Settings";
 import Users from "./components/pages/dashboard/Users";
-import Project from "./components/pages/dashboard/Project";
 import Department from "./components/pages/dashboard/Department";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import Order from "./components/pages/dashboard/Order";
@@ -92,7 +97,10 @@ import Misc from "./components/pages/dashboard/Misc";
 import AllService from "./components/pages/dashboard/AllService";
 // CallEntryForm import (frontend usage; e.g., for API integration helpers or context if exists)
 import CallEntryForm from "./components/pages/dashboard/CallEntryForm";
-// import DailyCallsSheet from "./components/pages/dashboard/DailyCallsSheet";
+// import Gallery from "./components/pages/dashboard/Gallery";
+import Gallery from "./components/pages/dashboard/Gallery";
+// import Product from "./components/pages/dashboard/Product";
+import Product from "./components/pages/dashboard/Product";
 function AppContent() {
   const location = useLocation();
   const hideNavbar = location.pathname.startsWith("/dashboard");
@@ -110,6 +118,13 @@ function AppContent() {
         <Route path="/pages/contact" element={<Contact />} />
         <Route path="/pages/services" element={<Services />} />
         <Route path="/pages/enquiry-form" element={<EnquiryForm />} />
+        <Route path="/pages/career" element={<Career />} />
+        <Route path="/pages/internship" element={<Internship />} />
+        <Route path="/pages/partner-with-us" element={<PartnerWithUs />} />
+        <Route path="/pages/photo-gallery" element={<PhotoGallery />} />
+        <Route path="/pages/franchise-opportunity" element={<FranchiseOpportunity />} />
+        <Route path="/pages/dealer-registration" element={<DealerRegistration />} />
+        <Route path="/pages/vendor-registration" element={<VendorRegistration />} />
 
         {/* Product Routes */}
         <Route path="/product/cctv-surveillance" element={<CCTVSurveillance />} />
@@ -131,6 +146,28 @@ function AppContent() {
         <Route path="/service/offshore-support" element={<OffshoreSupport />} />
         <Route path="/service/fms-services" element={<FmsServices />} />
         <Route path="/service/our-process" element={<OurProcess />} />
+
+        {/* Installation Gallery Routes */}
+        <Route path="/service/installation-services/industrial/camera" element={<PhotoGallery />} />
+        <Route path="/service/installation-services/industrial/dvr" element={<PhotoGallery />} />
+        <Route path="/service/installation-services/residential/intercom" element={<PhotoGallery />} />
+        <Route path="/service/installation-services/residential/console" element={<PhotoGallery />} />
+        <Route path="/service/installation-services/networking" element={<PhotoGallery />} />
+        <Route path="/service/installation-services/multiple-product" element={<PhotoGallery />} />
+
+        {/* Maintenance Gallery Routes */}
+        <Route path="/service/maintenance-services/annual/option1" element={<PhotoGallery />} />
+        <Route path="/service/maintenance-services/annual/option2" element={<PhotoGallery />} />
+        <Route path="/service/maintenance-services/quarterly/option1" element={<PhotoGallery />} />
+        <Route path="/service/maintenance-services/quarterly/option2" element={<PhotoGallery />} />
+        <Route path="/service/maintenance-services/emergency" element={<PhotoGallery />} />
+
+        {/* Celebrations & Awards Gallery Routes */}
+        <Route path="/service/amc-services/festival/holi" element={<PhotoGallery />} />
+        <Route path="/service/amc-services/festival/diwali" element={<PhotoGallery />} />
+        <Route path="/service/amc-services/team-party" element={<PhotoGallery />} />
+        <Route path="/service/amc-services/rewards/star-employee" element={<PhotoGallery />} />
+        <Route path="/service/amc-services/rewards/best-team" element={<PhotoGallery />} />
 
         {/* Support Routes */}
         <Route path="/support/privacy-policy" element={<PrivacyPolicy />} />
@@ -189,16 +226,6 @@ function AppContent() {
             <ProtectedRoute>
               <DashboardLayout>
                 <Users />
-              </DashboardLayout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/dashboard/project"
-          element={
-            <ProtectedRoute>
-              <DashboardLayout>
-                <Project />
               </DashboardLayout>
             </ProtectedRoute>
           }
@@ -479,6 +506,26 @@ function AppContent() {
             <ProtectedRoute>
               <DashboardLayout>
                 <CallEntryForm/>
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+         <Route
+          path="/dashboard/gallery"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Gallery/>
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/product"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Product/>
               </DashboardLayout>
             </ProtectedRoute>
           }
